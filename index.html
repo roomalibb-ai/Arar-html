@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدينة عرعر</title>
+
+<!-- خط جميل -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Cairo", sans-serif;
+        background: url('https://upload.wikimedia.org/wikipedia/commons/7/79/Arar_City.jpg') no-repeat center center/cover;
+        background-attachment: fixed;
+        overflow-x: hidden;
+    }
+
+    /* شاشة التحميل */
+    #loader {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 40px;
+        z-index: 2000;
+        animation: fadeout 1.2s ease forwards;
+        animation-delay: 2s;
+    }
+
+    @keyframes fadeout {
+        to { opacity: 0; visibility: hidden; }
+    }
+
+    /* الشريط العلوي */
+    nav {
+        width: 100%;
+        background: linear-gradient(90deg, #7dd3fc, #bae6fd);
+        padding: 15px;
+        position: fixed;
+        top: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        z-index: 1000;
+        box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        animation: slideDown 1.2s ease;
+    }
+
+    @keyframes slideDown {
+        from { top: -100px; opacity: 0; }
+        to { top: 0; opacity: 1; }
+    }
+
+    nav a {
+        color: black;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: bold;
+        transition: 0.4s;
+    }
+
+    nav a:hover {
+        color: white;
+        transform: scale(1.2);
+        text-shadow: 0 0 10px white;
+    }
+
+    /* الأقسام */
+    section {
+        padding: 80px 30px;
+        margin-top: 60px;
+        background: rgba(255,255,255,0.85);
+        border-radius: 15px;
+        width: 85%;
+        margin: 70px auto;
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        transform: translateY(50px);
+        opacity: 0;
+        transition: 0.9s;
+    }
+
+    section.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    h2 {
+        font-size: 28px;
+        color: #0f172a;
+        margin-bottom: 15px;
+        font-weight: 900;
+    }
+
+    /* الحيوانات */
+    .animal {
+        margin: 12px 0;
+        background: #f7f7f7;
+        padding: 12px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: 0.4s;
+    }
+
+    .animal:hover {
+        transform: scale(1.05);
+        background: #e0f2fe;
+    }
+
+    .animal img {
+        width: 120px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .animal img:hover {
+        transform: scale(1.1);
+    }
+
+    iframe {
+        margin-top: 80px;
+        width: 100%;
+        height: 450px;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        opacity: 0;
+        transform: scale(0.9);
+        animation: videoAppear 1.2s forwards ease;
+    }
+
+    @keyframes videoAppear {
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- شاشة تحميل -->
+<div id="loader">جاري التحميل…</div>
+
+<!-- الشريط العلوي (Navbar) -->
+<nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#intro">مقدمة</a>
+    <a href="#nature">الطبيعة والمناخ</a>
+    <a href="#animals">الحيوانات</a>
+    <a href="#reserves">المحميات</a>
+    <a href="#features">المميزات</a>
+    <a href="#contact">تواصل</a>
+</nav>
+
+<!-- الصفحة الرئيسية -->
+<section id="home">
+    <h2>مدينة عرعر</h2>
+    <p>مرحباً بك في موقع يعرفك على مدينة عرعر ومعالمها وتاريخها.</p>
+
+    <<style>
+  .lite-video {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    cursor: pointer;
+    background-color: #000;
+  }
+  .lite-video::before {
+    content: "";
+    display: block;
+    padding-top: 56.25%; /* 16:9 */
+  }
+  .lite-video img,
+  .lite-video .play-btn {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+  .lite-video img {
+    object-fit: cover;
+  }
+  .lite-video .play-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    color: white;
+    text-shadow: 0 0 10px black;
+  }
+</style>
+
+<div class="lite-video" onclick="loadVideo(this)">
+  <img src="https://img.youtube.com/vi/J_ZXOzigQuY/hqdefault.jpg" alt="Video Thumbnail">
+  <div class="play-btn">▶️</div>
+</div>
+
+<script>
+  function loadVideo(el) {
+    el.innerHTML = `
+      <iframe src="https://www.youtube-nocookie.com/embed/J_ZXOzigQuY?autoplay=1"
+      frameborder="0" allow="autoplay; encrypted-media" allowfullscreen
+      style="width:100%; height:100%;"></iframe>
+    `;
+  }
+</script>
+<!-- مقدمة -->
+<section id="intro">
+    <h2>مقدمة عن عرعر وتاريخها</h2>
+    <p>
+        • عرعر هي مدينة سعودية تقع في شمال المملكة، عاصمة منطقة الحدود الشمالية.<br>
+        • تأسست عرعر كمركز حضري حديث نسبياً، لكنها تقع في منطقة ذات تاريخ طويل مرتبط بالقبائل العربية والبدو الرحل.<br>
+        • سكانها من قبائل بدوية عربية معروفة مثل شمر، حرب، وعتيبة.
+    </p>
+</section>
+
+<!-- الطبيعة -->
+<section id="nature">
+    <h2>طبيعة عرعر ومناخها</h2>
+    <p>
+        • طبيعتها صحراوية جافة، تتميز بتضاريس منبسطة وأراضي رملية وصخرية.<br>
+        • مناخها حار صيفاً، وبارد شتاءً.<br>
+        • أمطارها قليلة وتأتي غالباً في الشتاء.<br>
+        • الرياح الشمالية والشرقية نشطة في بعض الفصول.
+    </p>
+</section>
+
+<!-- الحيوانات -->
+<section id="animals">
+    <h2>الطيور والحيوانات في عرعر</h2>
+
+    <div class="animal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Arabian_Bustard.jpg">
+        <p>طائر الحبارى</p>
+    </div>
+
+    <div class="animal">
+        <img src="Images/IMG_1276.JPG">
+        <p>الزقزاق / الغراب</p>
+    </div>
+
+    <div class="animal">
+        <img src="Images/IMG_1273.JPG">
+        <p>الحمام البري</p>
+    </div>
+
+    <div class="animal">
+        <img src="Images/IMG_1279.JPG">
+        <p>الغزلان</p>
+    </div>
+
+    <div class="animal">
+        <img src="Images/IMG_1274.JPG">
+        <p>الوعول</p>
+    </div>
+
+    <div class="animal">
+        <img src="Images/IMG_1275.JPG">
+        <p>ثعلب الصحراء</p>
+    </div>
+
+    <div class="animal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Arabian_wolf_in_Jordan.jpg">
+        <p>الذئب الصحراوي</p>
+    </div>
+
+    <div class="animal">
+        <img src="Images/IMG_1278.JPG">
+        <p>الأرانب البرية</p>
+    </div>
+
+    <div class="animal">
+        <img src="Images/IMG_1356.JPG">
+        <p>السحالي الصحراوية</p>
+    </div>
+</section>
+
+<!-- المحميات -->
+<section id="reserves">
+    <h2>المحميات الطبيعية</h2>
+    <p>
+        • محمية عرعر الوطنية لحماية التنوع البيولوجي.<br>
+        • مناطق صحراوية واسعة للحماية البيئية.<br>
+        • جهود للحفاظ على الحياة البرية وتطويرها.
+    </p>
+</section>
+
+<!-- المميزات -->
+<section id="features">
+    <h2>مميزات مدينة عرعر</h2>
+    <p>
+        • موقع استراتيجي قريب من الحدود العراقية.<br>
+        • خدمات حديثة وتطور عمراني.<br>
+        • تراث بدوي أصيل.<br>
+        • طقس صحراوي مناسب للرحلات.<br>
+        • مهرجانات وأسواق شعبية.
+    </p>
+</section>
+
+<!-- تواصل -->
+<section id="contact">
+    <h2>نموذج تواصل</h2>
+    <form>
+        <label>الاسم:</label><br>
+        <input type="text" style="width:100%; padding:10px;"><br><br>
+
+        <label>البريد الإلكتروني:</label><br>
+        <input type="email" style="width:100%; padding:10px;"><br><br>
+
+        <label>الرسالة:</label><br>
+        <textarea style="width:100%; height:120px; padding:10px;"></textarea><br><br>
+
+        <button style="padding:12px 25px; font-size:18px;">إرسال</button>
+    </form>
+</section>
+
+<!-- سكربت الأنيميشن -->
+<script>
+    const sections = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", () => {
+        sections.forEach(sec => {
+            const top = sec.getBoundingClientRect().top;
+            if (top < window.innerHeight - 100) {
+                sec.classList.add("show");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
